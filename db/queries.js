@@ -22,4 +22,9 @@ async function signupUser(first_name, last_name, user_name, password) {
     [first_name, last_name, user_name, password],
   );
 }
-export { getUserByID, getUserByUsername, signupUser };
+
+async function getPosts() {
+  const posts = await pool.query("Select * from posts;");
+  return posts.rows;
+}
+export { getUserByID, getUserByUsername, signupUser, getPosts };

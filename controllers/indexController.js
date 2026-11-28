@@ -1,10 +1,11 @@
 import { hash } from "bcryptjs";
-import { signupUser } from "../db/queries.js";
+import { signupUser, getPosts } from "../db/queries.js";
 
 async function indexGet(req, res) {
   const messages = req.session.messages || [];
+  const posts = await getPosts();
   req.session.messages = [];
-  res.render("index", { user: req.user, error: messages });
+  res.render("index", { user: req.user, posts: posts, error: messages });
 }
 
 async function signupGet(req, res) {
