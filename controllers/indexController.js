@@ -1,5 +1,5 @@
 import { hash } from "bcryptjs";
-import { signupUser, getPosts } from "../db/queries.js";
+import { signupUser, getPosts, updateUserCondition } from "../db/queries.js";
 
 async function indexGet(req, res) {
   const messages = req.session.messages || [];
@@ -35,4 +35,14 @@ async function logoutGet(req, res, next) {
     res.redirect("/");
   });
 }
-export { indexGet, signupGet, signupPost, logoutGet };
+
+async function joinGet(req, res) {
+  res.render("joinClub");
+}
+
+async function joinPost(req, res) {
+  await updateUserCondition("is_member", true);
+  req.joinStatus = "You are now offically one of the cool guys";
+  res.redirect("/");
+}
+export { indexGet, signupGet, signupPost, logoutGet, joinGet, joinPost };

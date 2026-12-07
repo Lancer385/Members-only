@@ -1,4 +1,5 @@
 import { body, validationResult } from "express-validator";
+import "dotenv/config";
 
 const validateSignupInput = [
   body("first_name")
@@ -50,4 +51,30 @@ async function validateSignupResult(req, res, next) {
   next();
 }
 
+const validateClubPassword = [
+  body("secret_password")
+    .trim()
+    .notEmpty()
+    .withMessage("Cool clubs have real passwords")
+    .bail()
+    .custom(async (value) => {
+      if (value !== process.env.SECRET_CODE) {
+        throw new Error("WRONG! you shall not pass.");
+      }
+    }),
+];
+
+async function validateClubPasswordResult(req, res, next) {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).render("joinClub", {
+      errors: errors.array(),
+    });
+  }
+  next();
+}
 export const signupValidation = [validateSignupInput, validateSignupResult];
+export const joinClubValidation = [
+  validateClubPassword,
+  validateClubPasswordResult,
+];
