@@ -9,11 +9,8 @@
     <form action="/join" method="POST">
     <label for="secret_password">Enter the secret code:</label>
     <input id="secret_password" name="secret_password" placeholder="Cool club code" type="text"/>
-    <% if (locals.errors) { %>
-        <%console.log(errors)%>
-         <% for (const error of errors) { %>
-            <p><%= error.msg %></p>
-      <% }}%>
+    <button type="submit">Join</button>
+    <%- include("partials/errors", { errors: errors }) %>
     </form>
 </body>
 </html>

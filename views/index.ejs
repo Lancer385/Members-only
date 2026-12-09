@@ -28,16 +28,9 @@
           <p><%= error[0] %></p>
       <%}%>
   </div>
-  <div class="posts">
-    <% if (locals.posts) {%>
-      <% for (const post of posts){ %>
-        <div class="post">
-          <h1><%= post.title %></h1>
-          <h4><%= post.published_date %></h2>
-          <p><%= post.post %></p>
-        </div>
-      <% } %>
-    <% }%>
-  </div>
+  <% if (locals.posts) {%>
+    <%- include("partials/posts", { user: user, posts: posts }) %>
+  <% }%>
+  
 </body>
 </html>
