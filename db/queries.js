@@ -36,7 +36,7 @@ async function updateUserCondition(role, condition) {
 
 async function getPosts() {
   const posts = await pool.query(
-    "SELECT posts.post_id, users.username AS author, posts.title, to_json(posts.published_date) AS published_date, posts.post FROM posts JOIN users ON users.user_id = posts.author_id;",
+    "SELECT posts.post_id, users.username AS author, posts.title, posts.published_date, posts.post FROM posts JOIN users ON users.user_id = posts.author_id;",
   );
   return posts.rows;
 }

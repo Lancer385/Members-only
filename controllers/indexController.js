@@ -1,10 +1,14 @@
 import { hash } from "bcryptjs";
 import { signupUser, getPosts, updateUserCondition } from "../db/queries.js";
-
+import { formatRelative } from "date-fns";
 async function indexGet(req, res) {
   const posts = await getPosts();
+  const postsWithParsedDate = posts.map((post) => ({
+    ...post,
+    published_display: formatRelative(post.published_date, new Date()),
+  }));
   req.session.messages = [];
-  res.render("index", { user: req.user, posts: posts });
+  res.render("index", { user: req.user, posts: postsWithParsedDate });
 }
 
 async function signupGet(req, res) {

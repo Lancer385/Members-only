@@ -1,9 +1,16 @@
 <div class="posts">
     <% for (const post of posts){ %>
-    <div class="post">
-        <h1><%= post.title %></h1>
-        <h2><%= post.published_date %></h2>
+    <article class="post">
+        <header>
+            <h2><%= post.title %></h2>
+            <time datetime="<%= post.published_date %>"><%= post.published_display %></time>
+            <% if(locals.user && user.is_member){ %>
+                <span><%= post.author %></span>
+            <% } else { %>
+                <span>Anonymous</span>
+            <% } %>
+        </header>
         <p><%= post.post %></p>
-    </div>
+    </article>
     <% } %>
 </div>
