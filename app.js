@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import { join } from "node:path";
 import path from "path";
@@ -5,7 +6,6 @@ import { fileURLToPath } from "url";
 import session from "express-session";
 import passport from "passport";
 import indexRouter from "./routes/indexRouter.js";
-import "dotenv/config";
 import "./utils/passport.js";
 import sessionConfigs from "./utils/session.js";
 
@@ -32,19 +32,9 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(express.static("public"));
 app.use(session(sessionConfigs));
-
 app.use(passport.session());
 
 app.use("/", indexRouter);
-
-app.post(
-  "/log-in",
-  passport.authenticate("local", {
-    successRedirect: "/",
-    failureRedirect: "/",
-    failureMessage: true,
-  }),
-);
 
 app.listen(PORT, (error) => {
   if (error) {

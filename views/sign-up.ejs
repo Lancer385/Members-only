@@ -20,7 +20,9 @@
     <div id="errorMsg" style="color: red; margin: 8px 0;">
     </div>
     <button type="submit">Sign Up</button>
-    <%- include("partials/errors", { errors: errors }) %>
+    <% if (locals.errors) { %>
+      <%- include("partials/errors", { errors: errors }) %>
+    <% }%>
   </form>
 </body>
 
