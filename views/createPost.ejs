@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/new-post" method="POST">
+        <label for="title">Title</label>
+        <input id="title" name="title" placeholder="title" type="text" />
+        <label for="text">Text</label>
+        <textarea id="text" name="text" rows="5" cols="40">Whatever your heart desires</textarea>
+        <button type="submit">Post</button>
+        <% if (locals.errors) { %>
+        <%- include("partials/errors", { errors: errors }) %>
+        <% }%>
+    </form>
+    <a href="/sign-up">sign up here</a>
+</body>
+</html>

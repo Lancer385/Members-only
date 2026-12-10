@@ -37,14 +37,24 @@ async function updateUserCondition(id, role, condition) {
 
 async function getPosts() {
   const posts = await pool.query(
-    "SELECT posts.post_id, users.username AS author, posts.title, posts.published_date, posts.post FROM posts JOIN users ON users.user_id = posts.author_id;",
+    "SELECT posts.post_id, users.username AS author, posts.title, posts.published_date, posts.post FROM posts JOIN users ON users.user_id = posts.author_id ORDER BY posts.published_date DESC;",
   );
   return posts.rows;
 }
+
+async function newPost(title, post, userId) {
+  await pool.query(
+    `INSERT INTO posts (title, post, author_id)
+    VALUES ($1, $2, $3);`,
+    [title, post, userId],
+  );
+}
+
 export {
   getUserByID,
   getUserByUsername,
   signupUser,
-  getPosts,
   updateUserCondition,
+  getPosts,
+  newPost,
 };

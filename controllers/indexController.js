@@ -1,5 +1,10 @@
 import { hash } from "bcryptjs";
-import { signupUser, getPosts, updateUserCondition } from "../db/queries.js";
+import {
+  signupUser,
+  getPosts,
+  updateUserCondition,
+  newPost,
+} from "../db/queries.js";
 import { formatRelative } from "date-fns";
 async function indexGet(req, res) {
   const posts = await getPosts();
@@ -8,7 +13,6 @@ async function indexGet(req, res) {
     published_display: formatRelative(post.published_date, new Date()),
   }));
   req.session.messages = [];
-  console.log(req.user);
   res.render("index", { user: req.user, posts: postsWithParsedDate });
 }
 
@@ -53,6 +57,15 @@ async function joinPost(req, res) {
   req.joinStatus = "You are now offically one of the cool guys";
   res.redirect("/");
 }
+
+async function newPostGet(req, res) {
+  res.render("createPost");
+}
+
+async function newPostPost(req, res) {
+  await newPost(req.body.title, req.body.text, `${req.user.user_id}`);
+  res.redirect("/");
+}
 export {
   indexGet,
   signupGet,
@@ -61,4 +74,6 @@ export {
   logoutGet,
   joinGet,
   joinPost,
+  newPostGet,
+  newPostPost,
 };

@@ -5,6 +5,8 @@ import {
   joinPost,
   loginGet,
   logoutGet,
+  newPostGet,
+  newPostPost,
   signupGet,
   signupPost,
 } from "../controllers/indexController.js";
@@ -33,4 +35,6 @@ router.post(
 router.get("/log-out", logoutGet);
 router.get("/join", checkAuthentication, joinGet);
 router.post("/join", checkAuthentication, joinClubValidation, joinPost);
+router.get("/new-post", checkAuthentication, newPostGet);
+router.post("/new-post", checkAuthentication, newPostPost);
 export default router;

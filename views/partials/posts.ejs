@@ -1,4 +1,9 @@
 <div class="posts">
+    <% if(locals.user){ %>
+        <a href="/new-post" >
+            <span>Create new post</span>
+        </a>
+    <% } %>
     <% for (const post of posts){ %>
     <article class="post">
         <header>
