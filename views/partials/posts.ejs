@@ -11,6 +11,8 @@
             <% if(locals.user && user.is_member){ %>
                 <time datetime="<%= post.published_date %>"><%= post.published_display %></time>
                 <span><%= post.author %></span>
+            <% } else if (post.author === user.username) { %>
+                <span><%= post.author %></span>
             <% } else { %>
                 <span>Anonymous</span>
             <% } %>
