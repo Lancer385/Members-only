@@ -8,6 +8,7 @@ import passport from "passport";
 import indexRouter from "./routes/indexRouter.js";
 import "./utils/passport.js";
 import sessionConfigs from "./utils/session.js";
+import CustomError from "./utils/customError.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -35,11 +36,30 @@ app.use(session(sessionConfigs));
 app.use(passport.session());
 
 app.use("/", indexRouter);
-
-app.listen(PORT, (error) => {
-  if (error) {
-    throw error;
+/* eslint-disable-next-line no-unused-vars */
+app.use((req, res) => {
+  throw new CustomError("Page not found", 404);
+});
+/* eslint-disable-next-line no-unused-vars */
+app.use((err, req, res, next) => {
+  if (err.code === "42P01") {
+    res.status(500).render("error", {
+      error: {
+        code: 500,
+        msg: "Failed to Connect to or find the database",
+      },
+    });
+  } else {
+    res.status(err.statusCode || 500).render("error", {
+      error: {
+        code: err.statusCode,
+        msg: err.message,
+      },
+    });
   }
+});
+
+app.listen(PORT, () => {
   console.log(`listening to port: ${PORT}`);
-  console.log(`Go to : http://localhost:${PORT}/`);
+  console.log(`go to : http://localhost:${PORT}/`);
 });
