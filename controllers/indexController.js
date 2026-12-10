@@ -4,6 +4,7 @@ import {
   getPosts,
   updateUserCondition,
   newPost,
+  deletePost,
 } from "../db/queries.js";
 import { formatRelative } from "date-fns";
 async function indexGet(req, res) {
@@ -66,6 +67,10 @@ async function newPostPost(req, res) {
   await newPost(req.body.title, req.body.text, `${req.user.user_id}`);
   res.redirect("/");
 }
+
+async function deletePostPost(req, res) {
+  await deletePost(req.params.id);
+}
 export {
   indexGet,
   signupGet,
@@ -76,4 +81,5 @@ export {
   joinPost,
   newPostGet,
   newPostPost,
+  deletePostPost,
 };

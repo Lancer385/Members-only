@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  deletePostPost,
   indexGet,
   joinGet,
   joinPost,
@@ -14,7 +15,10 @@ import {
   joinClubValidation,
   signupValidation,
 } from "../middlewares/validatorMiddleware.js";
-import { checkAuthentication } from "../middlewares/authCheck.js";
+import {
+  checkAuthentication,
+  checkAuthorization,
+} from "../middlewares/authCheck.js";
 import passport from "passport";
 
 const router = Router();
@@ -37,4 +41,10 @@ router.get("/join", checkAuthentication, joinGet);
 router.post("/join", checkAuthentication, joinClubValidation, joinPost);
 router.get("/new-post", checkAuthentication, newPostGet);
 router.post("/new-post", checkAuthentication, newPostPost);
+router.post(
+  "/delete/:id",
+  checkAuthentication,
+  checkAuthorization,
+  deletePostPost,
+);
 export default router;
