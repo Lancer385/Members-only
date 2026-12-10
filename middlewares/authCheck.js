@@ -1,4 +1,4 @@
-import CustomError from "../utils/customError";
+import CustomError from "../utils/customError.js";
 
 export function checkAuthentication(req, res, next) {
   if (req.isAuthenticated()) {
