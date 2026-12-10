@@ -50,6 +50,15 @@ async function newPost(title, post, userId) {
   );
 }
 
+async function deletePost(id) {
+  await pool.query(
+    `DELETE FROM posts
+     WHERE post_id = $1'
+    `,
+    [id],
+  );
+}
+
 export {
   getUserByID,
   getUserByUsername,
@@ -57,4 +66,5 @@ export {
   updateUserCondition,
   getPosts,
   newPost,
+  deletePost,
 };
