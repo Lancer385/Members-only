@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Error </title>
+</head>
+<body>
+    <% if (locals.error) { %>
+        <div class="errorContainer">
+            <h1><%= error.code %></h1>
+            <p><%= error.msg  %></p>
+            <% if (error.code === '401') {%>
+                <a href="/log-in"><button><span>Go to login page</span></button></a>
+            <% } else { %>
+                <a href="/"><button><span>Go to main page</span></button></a>
+            <% } %>
+        </div>
+    <% } %>
+</body>
+</html>
