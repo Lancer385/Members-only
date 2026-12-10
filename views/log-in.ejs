@@ -1,15 +1,25 @@
-<h1>please log in</h1>
-<form action="/log-in" method="POST">
-    <label for="username">Username</label>
-    <input id="username" name="username" placeholder="username" type="text" />
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" />
-    <button type="submit">Log In</button>
-    <% if (locals.errorMessage) { %>
-        <p><%= errorMessage[0] %></p>
-    <%}%>
-    <% if (locals.errors) { %>
-      <%- include("partials/errors", { errors: errors }) %>
-    <% }%>
-</form>
-<a href="/sign-up">sign up here</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>please log in</h1>
+    <form action="/log-in" method="POST">
+        <label for="username">Username</label>
+        <input id="username" name="username" placeholder="username" type="text" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" />
+        <button type="submit">Log In</button>
+        <% if (locals.errorMessage) { %>
+            <p><%= errorMessage[0] %></p>
+        <%}%>
+        <% if (locals.errors) { %>
+        <%- include("partials/errors", { errors: errors }) %>
+        <% }%>
+    </form>
+    <a href="/sign-up">sign up here</a>
+</body>
+</html>
