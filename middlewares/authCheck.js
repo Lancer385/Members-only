@@ -11,5 +11,5 @@ export function checkAuthorization(req, res, next) {
   if (req.user.is_admin) {
     return next();
   }
-  throw new CustomError("You are autjorized to do that :/", 403);
+  throw new CustomError("You are authorized to do that :/", 403);
 }
