@@ -8,6 +8,7 @@ async function indexGet(req, res) {
     published_display: formatRelative(post.published_date, new Date()),
   }));
   req.session.messages = [];
+  console.log(req.user);
   res.render("index", { user: req.user, posts: postsWithParsedDate });
 }
 
@@ -48,7 +49,7 @@ async function joinGet(req, res) {
 }
 
 async function joinPost(req, res) {
-  await updateUserCondition("is_member", true);
+  await updateUserCondition(`${req.user.user_id}`, "is_member", true);
   req.joinStatus = "You are now offically one of the cool guys";
   res.redirect("/");
 }

@@ -24,13 +24,14 @@ async function signupUser(first_name, last_name, user_name, password) {
 }
 
 // can be used to either give use a membership/adminstration or remove them by giving the condition true/false
-async function updateUserCondition(role, condition) {
+async function updateUserCondition(id, role, condition) {
   await pool.query(
     `
     UPDATE users
-    SET ${role} = $1;
+    SET ${role} = $1
+    WHERE user_id = $2;
     `,
-    [condition],
+    [condition, id],
   );
 }
 
