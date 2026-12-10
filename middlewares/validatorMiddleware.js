@@ -41,7 +41,7 @@ const validateSignupInput = [
     ),
 ];
 
-async function validateSignupResult(req, res, next) {
+function validateSignupResult(req, res, next) {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).render("sign-up", {
@@ -64,7 +64,7 @@ const validateClubPassword = [
     }),
 ];
 
-async function validateClubPasswordResult(req, res, next) {
+function validateClubPasswordResult(req, res, next) {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
     return res.status(400).render("joinClub", {

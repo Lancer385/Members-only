@@ -1,4 +1,4 @@
-export async function checkAuthentication(req, res, next) {
+export function checkAuthentication(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
   }
