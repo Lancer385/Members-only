@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/delete/<%= post_id %>" method="POST">
+        <p>Are you sure want to delete this post?</p>
+        <button type="submit">Yes</button>
+    </form>
+    <p>Changed your mind?<a href="/"><span>Go back to main page</span></a></p>
+</body>
+</html>

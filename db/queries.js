@@ -53,7 +53,7 @@ async function newPost(title, post, userId) {
 async function deletePost(id) {
   await pool.query(
     `DELETE FROM posts
-     WHERE post_id = $1'
+     WHERE post_id = $1
     `,
     [id],
   );

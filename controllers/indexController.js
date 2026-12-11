@@ -67,9 +67,12 @@ async function newPostPost(req, res) {
   await newPost(req.body.title, req.body.text, `${req.user.user_id}`);
   res.redirect("/");
 }
-
+async function deletePostGet(req, res) {
+  res.render("confirmDelete", { post_id: req.params.id });
+}
 async function deletePostPost(req, res) {
   await deletePost(req.params.id);
+  res.redirect("/");
 }
 export {
   indexGet,
@@ -81,5 +84,6 @@ export {
   joinPost,
   newPostGet,
   newPostPost,
+  deletePostGet,
   deletePostPost,
 };

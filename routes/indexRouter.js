@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  deletePostGet,
   deletePostPost,
   indexGet,
   joinGet,
@@ -41,6 +42,12 @@ router.get("/join", checkAuthentication, joinGet);
 router.post("/join", checkAuthentication, joinClubValidation, joinPost);
 router.get("/new-post", checkAuthentication, newPostGet);
 router.post("/new-post", checkAuthentication, newPostPost);
+router.get(
+  "/delete/:id",
+  checkAuthentication,
+  checkAuthorization,
+  deletePostGet,
+);
 router.post(
   "/delete/:id",
   checkAuthentication,
