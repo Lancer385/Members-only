@@ -10,7 +10,7 @@
         <div class="errorContainer">
             <h1><%= error.code %></h1>
             <p><%= error.msg  %></p>
-            <% if (error.code === '401') {%>
+            <% if (error.code === 401) {%>
                 <a href="/log-in"><button><span>Go to login page</span></button></a>
             <% } else { %>
                 <a href="/"><button><span>Go to main page</span></button></a>
