@@ -6,6 +6,7 @@ const PgSession = connectPgSimple(session);
 const sessionStore = new PgSession({
   pool: pool,
   tableName: process.env.SESSION_TABLE,
+  createTableIfMissing: true,
 });
 const sessionConfigs = {
   store: sessionStore,
