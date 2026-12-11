@@ -9,7 +9,7 @@
         <header>
             <h2><%= post.title %></h2>
             <% if(locals.user){ %>
-                <% if (user.is_member) { %>
+                <% if (user.is_member || user.is_admin) { %>
                     <time datetime="<%= post.published_date %>"><%= post.published_display %></time>
                     <span><%= post.author %></span>
                 <% } else if (post.author === user.username) { %>
@@ -22,6 +22,9 @@
             <% } %>
         </header>
         <p><%= post.post %></p>
+        <% if (locals.user && user.is_admin){ %>
+        <footer><a href="/delete/<%= post.post_id %>"><span>delete</span></a></footer>
+        <% } %>
     </article>
     <% } %>
 </div>
